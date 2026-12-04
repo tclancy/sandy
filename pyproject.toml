@@ -10,7 +10,11 @@ dependencies = [
     "spotipy>=2.26.0",
     "pylast>=7.3.0",
     "pychromecast>=14.1.1",
-    "sentry-sdk>=2.75.0",
+    # Capped below 3: sentry-sdk 3.x removes `send_default_pii`, which
+    # sandy/observability.py passes, and its replacement (`data_collection`)
+    # collects most categories by default. Lift the cap only together with
+    # that change; tests/ exercises the init and will say whether it boots.
+    "sentry-sdk>=2.75.0,<3",
 ]
 
 [tool.pytest.ini_options]
