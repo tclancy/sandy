@@ -917,7 +917,7 @@ requires-dist = [
     { name = "pychromecast", specifier = ">=14.1.1" },
     { name = "pylast", specifier = ">=7.3.0" },
     { name = "requests", specifier = ">=2.34.2" },
-    { name = "sentry-sdk", specifier = ">=2.75.0" },
+    { name = "sentry-sdk", specifier = ">=2.75.0,<3" },
     { name = "slack-bolt", specifier = ">=1.30.0" },
     { name = "spotipy", specifier = ">=2.26.0" },
 ]
