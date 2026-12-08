@@ -6,7 +6,7 @@ requires-python = ">=3.13"
 dependencies = [
     "requests>=2.34.2",
     "aiohttp>=3.14.5",
-    "slack-bolt>=1.30.0",
+    "slack-bolt>=1.31.0",
     "spotipy>=2.26.0",
     "pylast>=7.3.0",
     "pychromecast>=14.1.1",
@@ -14,7 +14,7 @@ dependencies = [
     # sandy/observability.py passes, and its replacement (`data_collection`)
     # collects most categories by default. Lift the cap only together with
     # that change; tests/ exercises the init and will say whether it boots.
-    "sentry-sdk>=2.75.0,<3",
+    "sentry-sdk>=3.0.2,<4",
 ]
 
 [tool.pytest.ini_options]
