@@ -2,7 +2,7 @@
 
 Sandy has two delivery boundaries -- ``cli.main`` for a terminal and
 ``daemon._handle_callback`` for a transport such as Slack. "Nothing matched"
-is interaction-level output, so by CLAUDE.md's boundary rule it is emitted by
+is interaction-level output, so by AGENTS.md's boundary rule it is emitted by
 each of them rather than by a plugin. That is exactly the shape that drifts:
 the two lines diverged for months and nothing failed (#187).
 

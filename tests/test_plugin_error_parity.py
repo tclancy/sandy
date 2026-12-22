@@ -2,7 +2,7 @@
 
 #187's twin, one branch over. Sandy has two delivery boundaries -- ``cli.main``
 for a terminal and ``daemon._handle_callback`` for a transport such as Slack --
-and "a plugin raised" is interaction-level output, so by CLAUDE.md's boundary
+and "a plugin raised" is interaction-level output, so by AGENTS.md's boundary
 rule each of them emits it rather than a plugin. That is the shape that drifts,
 and it had: the CLI said ``spotify plugin failed: <msg>`` while the daemon said
 ``I am terribly sorry, spotify just does not want to behave!`` (#199).
@@ -252,7 +252,7 @@ def test_readme_documents_the_string_the_code_actually_emits():
 
 
 def test_the_house_wording_is_the_daemons_not_the_clis():
-    """CLAUDE.md:81 cites this sentence as the house example of a friendly failure.
+    """AGENTS.md:81 cites this sentence as the house example of a friendly failure.
 
     It cites ``ERROR: plugin raised RuntimeError`` as the anti-example, and the
     CLI's old ``bad plugin failed: ...`` was much the nearer of the two to it.
