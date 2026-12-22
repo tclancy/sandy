@@ -26,9 +26,9 @@ logger = logging.getLogger(__name__)
 # the condition. Deliberately not a personality module: the wording is Tom's to
 # pick, and a module named for voice invites agents to add unprompted ones
 # (sandy#184). It is the CLI's long-standing line, which README documents and
-# CLAUDE.md cites as the house example; the daemon is what changes to meet it.
+# AGENTS.md cites as the house example; the daemon is what changes to meet it.
 #
-# "Nothing matched" is interaction-level, not answer-level, so by CLAUDE.md's
+# "Nothing matched" is interaction-level, not answer-level, so by AGENTS.md's
 # boundary rule a plugin must never emit this -- Sandy fans out, and a plugin
 # that said it would repeat itself once per non-matching plugin.
 NO_MATCH_MESSAGE = "I don't know how to do that yet."
@@ -78,7 +78,7 @@ def format_plugin_error(plugin_name: str, error_msg: str | None = None) -> str:
     pipeline (the printer, a transport) needs one. Until then the split costs
     more than it buys, and it stays a pure rename whenever it is wanted.
 
-    The wording is the daemon's; ``CLAUDE.md`` line 81 cites it as the house
+    The wording is the daemon's; ``AGENTS.md`` line 81 cites it as the house
     example of a friendly failure, against ``ERROR: plugin raised RuntimeError``
     as the anti-example. The CLI's old ``<name> plugin failed: <msg>`` was the
     nearer of the two to the anti-example, so the CLI is what moved.

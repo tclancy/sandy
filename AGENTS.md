@@ -1,4 +1,4 @@
-# Sandy — Claude Code Configuration
+# Sandy — Agent Instructions
 
 ## What Is Sandy
 
