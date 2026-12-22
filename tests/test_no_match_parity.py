@@ -135,3 +135,36 @@ def test_readme_documents_the_string_the_code_actually_emits():
         "README.md no longer tells the reader the reply is shared across "
         "surfaces -- the CLI-only framing that #187 fixed has come back"
     )
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "dispatch status",
+        "dispatch check",
+        "dispatch pm",
+        "dispatch work https://github.com/tclancy/sandy/issues/1",
+        "dispatch shift night",
+    ],
+)
+def test_retired_dispatch_commands_get_no_match_reply(tmp_path, command):
+    """The dispatch plugin is gone (#248): its old commands get the normal no-match reply.
+
+    Runs against the real shipped plugin directory (with a reachability check
+    that real plugins loaded) so a broken loader cannot pass this vacuously.
+    """
+    daemon = Daemon(transport_dir=str(tmp_path / "transports"), config={})
+    loaded_names = {p.name for p in daemon.plugins}
+    assert "help" in loaded_names, "reachability control: real shipped plugins must load"
+
+    async def run():
+        replies = []
+
+        async def reply_fn(name, resp):
+            replies.append((name, resp))
+
+        await daemon._handle_callback(command, "tom", reply_fn)
+        return replies
+
+    assert asyncio.run(run()) == [("sandy", {"text": NO_MATCH_MESSAGE})]
+    assert "dispatch" not in loaded_names

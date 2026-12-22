@@ -276,7 +276,7 @@ def test_escape_mrkdwn_leaves_deliberate_markup_alone():
 
 def test_format_response_escapes_control_chars_in_text():
     """An exception string reaching `text` renders literally, not as a mention."""
-    result = format_response("dispatch", {"text": "failed: <@U12345> & <Foo object at 0x1>"})
+    result = format_response("test", {"text": "failed: <@U12345> & <Foo object at 0x1>"})
     text = _section_text(result, "failed:")
     assert text == "failed: &lt;@U12345&gt; &amp; &lt;Foo object at 0x1&gt;"
 
@@ -354,19 +354,21 @@ def test_format_response_never_emits_a_half_written_entity():
     assert text == "x" * 2998
 
 
-def test_dispatch_placeholder_syntax_is_escaped_end_to_end():
-    """The other half of #204's split, on the producers it actually changes.
+def test_placeholder_syntax_is_escaped_end_to_end():
+    """The other half of #204's split, on a real producer it changes.
 
-    Four plugins write `<placeholder>` into `text` — `dispatch` (twice),
-    `cast_to_tv` and `music_discovery`. None is a Slack control sequence, so
-    Slack renders them literally today; after this change they arrive as
-    entities and Slack decodes them back. This is the test that goes red if
-    anyone narrows the escape to "only real control sequences".
+    `cast_to_tv` and `music_discovery` write `<placeholder>` into `text`.
+    Neither is a Slack control sequence, so Slack rendered them literally
+    before #204; after it they arrive as entities and Slack decodes them back.
+    This is the test that goes red if anyone narrows the escape to "only real
+    control sequences". (Originally pinned against the `dispatch` plugin,
+    retargeted to `music_discovery` when `dispatch` was removed in #248.)
     """
-    from sandy.plugins.dispatch import _SHIFT_HELP
+    from sandy.plugins.music_discovery import _handle_save
 
-    text = _section_text(format_response("dispatch", {"text": _SHIFT_HELP}), "dispatch shift")
-    assert text.startswith("`dispatch shift &lt;kind&gt;` runs a Dispatch shift on the Mac.")
+    response = _handle_save("music save", "")
+    text = _section_text(format_response("music_discovery", response), "music save")
+    assert text == "Usage: 'music save &lt;playlist name&gt;'"
 
 
 def test_sports_bold_survives_the_transport_end_to_end():

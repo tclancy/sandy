@@ -253,8 +253,8 @@ def _scrub_ambient_env(monkeypatch: pytest.MonkeyPatch) -> None:
     the example config documents it.
 
     The per-test `monkeypatch.delenv(..., raising=False)` calls in
-    `test_youtube_tv.py`, `test_dispatch_plugin.py`, `test_hardcover.py` and
-    `test_music_discovery.py` are redundant with this fixture now. They stay:
+    `test_youtube_tv.py`, `test_hardcover.py` and `test_music_discovery.py`
+    are redundant with this fixture now. They stay:
     each is that test's local declaration that it exercises the unset branch, and
     deleting them would couple those tests to this file.
     """

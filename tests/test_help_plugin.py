@@ -100,13 +100,13 @@ def test_handle_hides_private_plugins(tmp_path, monkeypatch):
     result_tom = help_plugin.handle("help", "tom")
     result_alice = help_plugin.handle("help", "alice")
 
-    assert "dispatch" in result_tom["text"] or "help" in result_tom["text"]
-    assert "dispatch" not in result_alice["text"]
+    assert "cryptics" in result_tom["text"]
+    assert "cryptics" not in result_alice["text"]
 
 
-def test_dispatch_not_shown_when_inactive(tmp_path, monkeypatch):
+def test_plugin_not_shown_when_inactive(tmp_path, monkeypatch):
     toml_content = textwrap.dedent("""\
-        [dispatch]
+        [cryptics]
         active = "no"
     """)
     cfg_file = tmp_path / "sandy.toml"
@@ -114,7 +114,7 @@ def test_dispatch_not_shown_when_inactive(tmp_path, monkeypatch):
     monkeypatch.setattr(config_module, "_SEARCH_PATHS", [cfg_file])
 
     result = help_plugin.handle("help", "tom")
-    assert "dispatch" not in result["text"]
+    assert "cryptics" not in result["text"]
 
 
 def test_handle_renders_command_groups_as_separate_rows(tmp_path, monkeypatch):
@@ -177,9 +177,9 @@ def test_handle_plugin_without_command_groups_unchanged(tmp_path, monkeypatch):
     assert "• *simple*: `simple do`, `simple undo`" in result["text"]
 
 
-def test_dispatch_shown_when_active(tmp_path, monkeypatch):
+def test_plugin_shown_when_active(tmp_path, monkeypatch):
     toml_content = textwrap.dedent("""\
-        [dispatch]
+        [cryptics]
         active = "yes"
     """)
     cfg_file = tmp_path / "sandy.toml"
@@ -187,4 +187,4 @@ def test_dispatch_shown_when_active(tmp_path, monkeypatch):
     monkeypatch.setattr(config_module, "_SEARCH_PATHS", [cfg_file])
 
     result = help_plugin.handle("help", "tom")
-    assert "dispatch" in result["text"]
+    assert "cryptics" in result["text"]
