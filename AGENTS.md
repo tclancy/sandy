@@ -25,8 +25,8 @@ homelab.local (/home/tom/sources/)
 ```
 
 Everything runs co-located. No SSH hops, no Docker for Sandy itself.
-See the Orchestration project doc in Obsidian for full context:
-`/Users/tom/Documents/notes/tclancy/Dispatch/Projects/Orchestration.md`
+See the Orchestration project docs in Obsidian for full context:
+`/Users/tom/Documents/notes/tclancy/Projects/Orchestration/`
 
 ## Inspiration — why Sandy is called Sandy
 
@@ -104,8 +104,8 @@ boundary, or not at all.
 
 ## Key Docs
 
-- **Project doc** (Obsidian): `/Users/tom/Documents/notes/tclancy/Dispatch/Projects/Sandy.md`
-- **Orchestration doc** (Obsidian): `/Users/tom/Documents/notes/tclancy/Dispatch/Projects/Orchestration.md`
+- **Project doc** (Obsidian): `/Users/tom/Documents/notes/tclancy/Projects/Sandy.md`
+- **Orchestration docs** (Obsidian): `/Users/tom/Documents/notes/tclancy/Projects/Orchestration/`
 - **Design spec**: `docs/specs/2026-03-10-sandy-mvp-design.md`
 - **Cross-device spec**: `docs/specs/2026-03-17-cross-device-communication-design.md`
 - **Implementation plan**: `docs/plans/2026-03-10-sandy-mvp.md`
