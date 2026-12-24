@@ -286,7 +286,7 @@ Always use `uv`, never `pip`.
 
 ## Conventions
 
-- Do all work in a `claude/` branch
+- Do all work in an `agents/` branch
 - Python 3.13+
 - Prefer stateless solutions
 - Plugin discovery is alphabetical by filename
